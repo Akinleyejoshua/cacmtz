@@ -42,7 +42,7 @@ We are blessed to welcome you to our church.`,
 		title: "Give & Support God's Work",
 		subtitle: "Your generous gifts extend God's kingdom and transform lives. Whether you're responding to His call through tithes, offerings, or mission support, your contributions fuel our outreach, strengthen our community, and help us reach those in need with hope and healing.",
 		cta: { label: "Give Now", href: "/donate" },
-		secondary: { label: "Learn How Your Gift Helps", href: "/donate" },
+		secondary: { label: "Partner With Us", href: "/partnership" },
 	},
 ];
 

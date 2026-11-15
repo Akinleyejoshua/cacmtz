@@ -48,6 +48,7 @@ const DEFAULT_EXPLORE_LINKS: ExploreLink[] = [
   { id: "ministers", label: "Ministers", href: "/ministers" },
   { id: "events", label: "Events", href: "/#events" },
   { id: "give", label: "Give", href: "/donate" },
+  { id: "partnership", label: "Partnership Desk", href: "/partnership" },
   { id: "connect", label: "Connect", href: "/#contact" },
   { id: "profile", label: "Profile", href: "/profile" },
 ];

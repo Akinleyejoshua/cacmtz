@@ -27,6 +27,7 @@ const NAV_GROUPS: NavGroup[] = [
         title: "Content",
         items: [
             { href: "/admin/general", label: "General", icon: "⚙️" },
+            { href: "/admin/partnership-manager", label: "Partnership Desk", icon: "🤝" },
             { href: "/admin/outreach-manager", label: "Outreach & Giving", icon: "🌍" },
             { href: "/admin/event-manager", label: "Events", icon: "📅" },
             { href: "/admin/sermon-manager", label: "Sermons", icon: "🎬" },

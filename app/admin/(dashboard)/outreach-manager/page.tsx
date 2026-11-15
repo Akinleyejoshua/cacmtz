@@ -24,6 +24,7 @@ import {
   FaImage as FaImageIcon,
   FaEye,
   FaCoins,
+  FaHandsHelping,
 } from "react-icons/fa";
 import styles from "./page.module.css";
 
@@ -632,6 +633,22 @@ export default function OutreachManagerPage() {
           <span>Projects</span>
           <span className={styles.badgeCount}>{projects.length}</span>
         </button>
+
+        <a
+          href="/admin/partnership-manager"
+          className={styles.tabBtn}
+          style={{ textDecoration: "none" }}
+          title="Open Partnership Desk Manager"
+        >
+          <FaHandsHelping />
+          <span>Partnership Desk</span>
+          <span
+            className={styles.badgeCount}
+            style={{ background: "#10b981", color: "#ffffff" }}
+          >
+            Manager
+          </span>
+        </a>
       </div>
 
       {/* ========================================= */}

@@ -28,9 +28,12 @@ import {
   FaWhatsapp,
   FaEnvelope,
   FaTimes,
+  FaHandsHelping,
 } from "react-icons/fa";
+import PartnershipForm from "../components/partnership-form";
 
 interface DonationSectionProps {
+  initialSection?: "revelation" | "accounts" | "projects" | "partnership";
   initialData?: {
     settings?: OutreachSettingsData;
     accounts?: BankAccountData[];
@@ -361,10 +364,12 @@ let outreachMemoryCache: {
 } | null = null;
 
 // 3. MAIN DONATION / OUTREACH COMPONENT
-export default function DonationSection({ initialData }: DonationSectionProps) {
+export default function DonationSection({ initialData, initialSection }: DonationSectionProps) {
   const cachedOrInitial = initialData || outreachMemoryCache;
   const [loading, setLoading] = useState(!cachedOrInitial);
-  const [activeTab, setActiveTab] = useState<"revelation" | "accounts" | "projects">("revelation");
+  const [activeTab, setActiveTab] = useState<
+    "revelation" | "accounts" | "projects" | "partnership"
+  >(initialSection || "revelation");
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
   const [settings, setSettings] = useState<OutreachSettingsData>(
@@ -416,6 +421,8 @@ export default function DonationSection({ initialData }: DonationSectionProps) {
       else if (active === "accounts" || active === "account-details" || active === "give")
         setActiveTab("accounts");
       else if (active === "projects") setActiveTab("projects");
+      else if (active === "partnership" || active === "partner" || active === "partners")
+        setActiveTab("partnership");
 
       if (targetId) {
         setHighlightedId(targetId);
@@ -585,6 +592,16 @@ export default function DonationSection({ initialData }: DonationSectionProps) {
                 <FaHandHoldingHeart className={styles.tabIcon} />
                 <span>Projects</span>
                 {projects.length > 0 && <span className={styles.tabCount}>{projects.length}</span>}
+              </button>
+
+              <button
+                type="button"
+                className={`${styles.tabBtn} ${activeTab === "partnership" ? styles.tabBtnActive : ""}`}
+                onClick={() => setActiveTab("partnership")}
+              >
+                <FaHandsHelping className={styles.tabIcon} />
+                <span>Partnership Desk</span>
+                <span className={styles.tabBadge}>Partner With Us</span>
               </button>
             </nav>
 
@@ -878,6 +895,70 @@ export default function DonationSection({ initialData }: DonationSectionProps) {
                     ))}
                   </div>
                 )}
+              </div>
+            )}
+
+            {/* ========================================= */}
+            {/* TAB 4: PARTNERSHIP DESK */}
+            {/* ========================================= */}
+            {activeTab === "partnership" && (
+              <div>
+                <div className={styles.sectionIntro}>
+                  <div>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        marginBottom: "8px",
+                      }}
+                    >
+                      <span className={styles.tabBadge}>Partnership Desk</span>
+                      <span
+                        style={{
+                          fontSize: "13px",
+                          color: "#c084fc",
+                          fontWeight: 600,
+                        }}
+                      >
+                        CAC Mount Zion Global Kingdom Outreach
+                      </span>
+                    </div>
+                    <h2 className={styles.sectionIntroTitle}>
+                      Join Our Partnership Family
+                    </h2>
+                    <p className={styles.sectionIntroDesc}>
+                      &ldquo;To be a part of those who are taking the ministry outreach
+                      farther.&rdquo; We have developed projects that will equip youth, provide
+                      educational support for disadvantaged and vulnerable children, healthcare,
+                      church planting, and welfare. Select your areas of partnership and submit directly
+                      using your preferred channel.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    className={styles.shareSectionBtn}
+                    onClick={() =>
+                      handleOpenShare({
+                        section: "partnership",
+                        title: "CAC Mount Zion - Partnership Desk",
+                        description:
+                          "Join our Partnership family: Be a part of those who are taking the ministry outreach farther.",
+                      })
+                    }
+                    title="Share the Partnership Desk"
+                  >
+                    <FaShareAlt />
+                    <span>Share Section</span>
+                  </button>
+                </div>
+
+                {/* Embedded Interactive Multi-Step Partnership Form */}
+                <PartnershipForm
+                  churchEmail="cackingdomzone@gmail.com"
+                  churchPhone="+2348036138443"
+                />
               </div>
             )}
           </>

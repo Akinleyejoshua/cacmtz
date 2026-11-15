@@ -8,7 +8,7 @@ import { AiOutlineHome, AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import Logo from "../../public/src/img/brand/logo.jpg"
 import Image from "next/image";
 import { FaPeopleGroup, FaPhotoFilm } from "react-icons/fa6";
-import { FaMicrophone } from "react-icons/fa";
+import { FaMicrophone, FaHandsHelping } from "react-icons/fa";
 import { SplashScreen } from "./splash-screen";
 import { load } from "../utils/helpers";
 
@@ -147,7 +147,7 @@ export const MainHeader = () => {
                         <FaPhotoFilm />
                         <span>Gallery</span>
                     </Link>
-                     <Link href="/ministers" className={`${styles.navLink} ${pathname === "/gallery" ? styles.active : ""}`} onClick={() => setOpen(false)}>
+                     <Link href="/ministers" className={`${styles.navLink} ${pathname === "/ministers" ? styles.active : ""}`} onClick={() => setOpen(false)}>
                         <FaPeopleGroup />
                         <span>Ministers</span>
                     </Link>
@@ -157,6 +157,10 @@ export const MainHeader = () => {
                         <span>Sermons</span>
                     </Link>
 
+                                    <Link href="/partnership" className={`${styles.navLink} ${pathname === "/partnership" ? styles.active : ""}`} onClick={() => setOpen(false)}>
+                        <FaHandsHelping />
+                        <span>Partnership</span>
+                    </Link>
                 </nav>
 
                 {/* Actions */}
