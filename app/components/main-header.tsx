@@ -8,7 +8,7 @@ import { AiOutlineHome, AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import Logo from "../../public/src/img/brand/logo.jpg"
 import Image from "next/image";
 import { FaPeopleGroup, FaPhotoFilm } from "react-icons/fa6";
-import { FaMicrophone, FaHandsHelping } from "react-icons/fa";
+import { FaMicrophone } from "react-icons/fa";
 import { SplashScreen } from "./splash-screen";
 import { load } from "../utils/helpers";
 
@@ -157,10 +157,7 @@ export const MainHeader = () => {
                         <span>Sermons</span>
                     </Link>
 
-                                    <Link href="/partnership" className={`${styles.navLink} ${pathname === "/partnership" ? styles.active : ""}`} onClick={() => setOpen(false)}>
-                        <FaHandsHelping />
-                        <span>Partnership</span>
-                    </Link>
+                    
                 </nav>
 
                 {/* Actions */}

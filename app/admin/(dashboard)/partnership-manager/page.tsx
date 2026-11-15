@@ -203,7 +203,7 @@ export default function PartnershipManagerPage() {
   };
 
   return (
-    <div className={styles.container}>
+    <div className={styles.page}>
       {/* Page Header */}
       <div className={styles.header}>
         <div className={styles.titleArea}>
@@ -308,7 +308,11 @@ export default function PartnershipManagerPage() {
                   fontSize: "11px",
                   padding: "1px 6px",
                   borderRadius: "9999px",
-                  background: statusFilter === tab.id ? "rgba(124, 58, 237, 0.2)" : "#e2e8f0",
+                  background:
+                    statusFilter === tab.id
+                      ? "rgba(107, 70, 193, 0.5)"
+                      : "rgba(255, 255, 255, 0.12)",
+                  color: "#ffffff",
                 }}
               >
                 {tab.count}
@@ -372,7 +376,7 @@ export default function PartnershipManagerPage() {
       {/* Table Section */}
       <div className={styles.tableContainer}>
         {loading ? (
-          <div style={{ padding: "60px 20px", textAlign: "center", color: "#64748b" }}>
+          <div style={{ padding: "60px 20px", textAlign: "center", color: "rgba(255, 255, 255, 0.6)" }}>
             Loading partner records...
           </div>
         ) : partners.length === 0 ? (
@@ -461,7 +465,7 @@ export default function PartnershipManagerPage() {
                       </a>
                       <a
                         href={`mailto:${partner.email}`}
-                        style={{ color: "#6366f1", textDecoration: "none", fontSize: "12px", display: "inline-flex", alignItems: "center", gap: 4 }}
+                        style={{ color: "#a78bfa", textDecoration: "none", fontSize: "12px", display: "inline-flex", alignItems: "center", gap: 4 }}
                       >
                         <FaEnvelope size={10} />
                         <span>{partner.email}</span>
@@ -478,7 +482,7 @@ export default function PartnershipManagerPage() {
                       <div
                         style={{
                           fontSize: "11.5px",
-                          color: "#64748b",
+                          color: "rgba(255, 255, 255, 0.6)",
                           whiteSpace: "nowrap",
                           overflow: "hidden",
                           textOverflow: "ellipsis",
@@ -607,7 +611,8 @@ export default function PartnershipManagerPage() {
                 flexWrap: "wrap",
                 marginBottom: "20px",
                 padding: "12px 14px",
-                background: "#f8fafc",
+                background: "rgba(255, 255, 255, 0.04)",
+                border: "1px solid rgba(255, 255, 255, 0.08)",
                 borderRadius: "10px",
               }}
             >
@@ -638,7 +643,7 @@ export default function PartnershipManagerPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.actionBtn}
-                style={{ fontSize: "12.5px", padding: "6px 12px", color: "#10b981", borderColor: "#a7f3d0" }}
+                style={{ fontSize: "12.5px", padding: "6px 12px", color: "#34d399", borderColor: "rgba(52, 211, 153, 0.35)", background: "rgba(16, 185, 129, 0.1)" }}
               >
                 <FaWhatsapp size={13} />
                 <span>Message on WhatsApp</span>
