@@ -929,10 +929,12 @@ export default function DonationSection({ initialData, initialSection }: Donatio
                     </h2>
                     <p className={styles.sectionIntroDesc}>
                       &ldquo;To be a part of those who are taking the ministry outreach
-                      farther.&rdquo; We have developed projects that will equip youth, provide
-                      educational support for disadvantaged and vulnerable children, healthcare,
-                      church planting, and welfare. Select your areas of partnership and submit directly
-                      using your preferred channel.
+                      farther.&rdquo; We have God given developed revelation assignment projects that
+                      will equip youth outreach in our universities, provide educational support for
+                      disadvantaged and vulnerable children, health care medical outreach, welfare for
+                      disadvantaged people, planting new church and worship center, and general support
+                      for missionary outreach through tithes and offering. Select your areas of
+                      partnership and submit directly using your preferred channel.
                     </p>
                   </div>
 
